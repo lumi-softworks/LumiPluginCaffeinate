@@ -79,17 +79,15 @@ struct CaffeinateDurationPicker: View {
                 .accessibilityIdentifier("\(configuration.accessibilityIdentifierPrefix).duration.\(Int(option.timeInterval))")
             }
         } label: {
-            HStack(spacing: 4) {
-                Text(overflowLabel)
-                Image(systemName: "chevron.down")
-                    .font(.system(size: 8, weight: .semibold))
-            }
-            .font(.system(size: 10))
-            .foregroundColor(selectedIsInOverflow ? .white : .secondary)
-            .padding(.horizontal, 8)
-            .padding(.vertical, 4)
-            .background(selectedIsInOverflow ? Color.accentColor : Color.secondary.opacity(0.1))
-            .cornerRadius(3)
+            // macOS Menu 按钮自带下拉指示箭头，这里不再手写 chevron，
+            // 否则会出现两个向下箭头。
+            Text(overflowLabel)
+                .font(.system(size: 10))
+                .foregroundColor(selectedIsInOverflow ? .white : .secondary)
+                .padding(.horizontal, 8)
+                .padding(.vertical, 4)
+                .background(selectedIsInOverflow ? Color.accentColor : Color.secondary.opacity(0.1))
+                .cornerRadius(3)
         }
         .menuStyle(.borderlessButton)
         .fixedSize()
