@@ -33,7 +33,7 @@ struct CaffeinateManualView: View {
 
             ManualSectionHeader(number: 3, title: L("Basic Operations"))
             ManualStepList(items: [
-                .init(L("Open the menu-bar popover and pick a duration under Duration.")),
+                .init(L("Open the menu-bar popover and pick a duration from the chips or the menu.")),
                 .init(L("Choose a mode under Actions to start anti-sleep; the checkmark marks the active mode.")),
                 .init(L("Click the active mode again to stop anti-sleep and release the power assertion.")),
                 .init(L("The instant-action button below the modes turns the display off right away and keeps the system awake; it is an action, not a third mode.")),
@@ -76,7 +76,7 @@ struct CaffeinateManualView: View {
     private var interfaceFigure: some View {
         ManualFigure(caption: L("Figure 1: Status-bar popover layout")) {
             VStack(alignment: .leading, spacing: 10) {
-                // ① 头部
+                // ① 头部与时长区同一行：左侧插件名，右侧常用 chip 与 overflow 下拉
                 HStack(spacing: 8) {
                     Image(systemName: "bolt.fill")
                         .font(.system(size: 12))
@@ -84,16 +84,6 @@ struct CaffeinateManualView: View {
                     Text(L("Caffeinate"))
                         .font(.system(size: 11, weight: .semibold))
                         .foregroundStyle(theme.textPrimary)
-                    Spacer()
-                }
-
-                Divider()
-
-                // ② 时长区：标题与常用 chip 同行，行尾为 overflow 下拉
-                HStack(spacing: 5) {
-                    Text(L("Duration"))
-                        .font(.system(size: 9))
-                        .foregroundStyle(theme.textSecondary)
 
                     Spacer()
 

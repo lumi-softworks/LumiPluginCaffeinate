@@ -3359,130 +3359,6 @@
         }
       }
     },
-    "Duration" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "时长"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "時長"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Duration"
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "時長"
-          }
-        },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "時長"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "期間"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "기간"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Durée"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dauer"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Duración"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Durata"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Duração"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Продолжительность"
-          }
-        },
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "المدة"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Süre"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Duur"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Czas trwania"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Thời lượng"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ระยะเวลา"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Durasi"
-          }
-        }
-      }
-    },
     "Duration: frequent durations appear as chips on the right; the remaining presets and custom durations are in the trailing menu." : {
       "comment" : "Manual description of the duration picker: common chips plus a trailing overflow menu",
       "localizations" : {
@@ -6349,126 +6225,127 @@
         }
       }
     },
-    "Open the menu-bar popover and pick a duration under Duration." : {
+    "Open the menu-bar popover and pick a duration from the chips or the menu." : {
+      "comment" : "Manual step: choose a duration from the inline chips or the trailing menu",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "打开菜单栏弹窗，在「时长」区选择一个时长。"
+            "value" : "打开菜单栏浮层，从 chip 或下拉菜单中选择时长。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "開啟選單列彈出視窗，在「時長」區選擇一個時長。"
+            "value" : "打開選單列浮層，從 chip 或下拉選單中選擇時長。"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open the menu-bar popover and pick a duration under Duration."
+            "value" : "Open the menu-bar popover and pick a duration from the chips or the menu."
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "開啟選單列彈出視窗，在「時長」區選擇一個時長。"
+            "value" : "打開選單列浮層，從 chip 或下拉選單中選擇時長。"
           }
         },
         "zh-TW" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "開啟選單列彈出視窗，在「時長」區選擇一個時長。"
+            "value" : "打開選單列浮層，從 chip 或下拉選單中選擇時長。"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "メニューバーのポップオーバーを開き、[期間] で期間を選択します。"
+            "value" : "メニューバーのポップアップを開き、チップまたはメニューから継続時間を選びます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "메뉴 표시줄 팝오버를 열고 기간 아래에서 기간을 선택합니다."
+            "value" : "메뉴 막대 팝업을 열고 칩 또는 메뉴에서 기간을 선택합니다."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ouvrez la fenêtre contextuelle de la barre de menu et choisissez une durée sous Durée."
+            "value" : "Ouvrez le popover de la barre de menus et choisissez une durée parmi les chips ou le menu."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Öffnen Sie das Popover in der Menüleiste und wählen Sie unter „Dauer“ eine Dauer aus."
+            "value" : "Öffnen Sie das Popover der Menüleiste und wählen Sie eine Dauer aus den Chips oder dem Menü."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abra la ventana emergente de la barra de menú y elija una duración en Duración."
+            "value" : "Abre el popover de la barra de menús y elige una duración entre los chips o el menú."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apri il popover della barra dei menu e scegli una durata in Durata."
+            "value" : "Apri il popover della barra dei menu e scegli una durata dai chip o dal menu."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abra o popover da barra de menu e escolha uma duração em Duração."
+            "value" : "Abra o popover da barra de menus e escolha uma duração nos chips ou no menu."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Откройте всплывающее меню в строке меню и выберите продолжительность в разделе «Продолжительность»."
+            "value" : "Откройте всплывающее меню и выберите длительность из чипов или меню."
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "افتح القائمة المنبثقة لشريط القائمة واختر المدة ضمن المدة."
+            "value" : "افتح نافذة شريط القائمة واختر المدة من الشرائح أو القائمة."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Menü çubuğu açılır penceresini açın ve Süre altından bir süre seçin."
+            "value" : "Menü çubuğu popover'ını açın ve süreyi çip veya menüden seçin."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open de menubalkpopover en kies een duur onder Duur."
+            "value" : "Open het popover van de menubalk en kies een duur uit de chips of het menu."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otwórz wyskakujące okienko na pasku menu i wybierz czas trwania w obszarze Czas trwania."
+            "value" : "Otwórz popover paska menu i wybierz czas trwania z chipów lub menu."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mở cửa sổ bật lên trên thanh menu và chọn thời lượng trong Thời lượng."
+            "value" : "Mở popover thanh menu và chọn thời lượng từ chip hoặc menu."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "เปิดป๊อปโอเวอร์บนแถบเมนูแล้วเลือกระยะเวลาใต้ระยะเวลา"
+            "value" : "เปิดป๊อปอัปแถบเมนู แล้วเลือกระยะเวลาจากชิปหรือเมนู"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Buka popover bilah menu dan pilih durasi di bawah Durasi."
+            "value" : "Buka popover bilah menu dan pilih durasi dari chip atau menu."
           }
         }
       }

@@ -6,8 +6,9 @@ struct CaffeinatePopupView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            // Header with plugin name
-            HStack {
+            // Header 与时长控件同一行：左侧插件名，右侧常用 chip 与
+            // overflow 下拉；不再单列「时长」小标题，进一步压缩浮层高度。
+            HStack(spacing: 4) {
                 Image(systemName: "bolt.fill")
                     .font(.system(size: 11))
                     .foregroundColor(.orange)
@@ -17,25 +18,12 @@ struct CaffeinatePopupView: View {
                     .foregroundColor(.primary)
 
                 Spacer()
-            }
-            .padding(.horizontal, 12)
-            .padding(.top, 8)
-            .padding(.bottom, 4)
-
-            // Section 1: Duration Options
-            // 标题与档位控件同一行：常用档位以 chip 常驻右侧，
-            // 其余档位收进行尾的 overflow 下拉，节省浮层纵向空间。
-            HStack(spacing: 4) {
-                Text("Duration", tableName: "Caffeinate", bundle: .module)
-                    .font(.system(size: 9))
-                    .foregroundColor(.secondary)
-
-                Spacer()
 
                 CaffeinateDurationPicker(configuration: configuration)
             }
             .padding(.horizontal, 12)
-            .padding(.top, 4)
+            .padding(.top, 8)
+            .padding(.bottom, 4)
 
             Divider()
                 .padding(.horizontal, 12)
