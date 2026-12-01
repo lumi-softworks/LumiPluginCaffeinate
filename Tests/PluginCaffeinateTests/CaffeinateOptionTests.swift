@@ -124,6 +124,34 @@ struct CommonDurationsTests {
     }
 }
 
+@Suite("pinnedDurations 常驻档位")
+@MainActor
+struct PinnedDurationsTests {
+    @Test("包含三个常用档位")
+    func hasThreePinned() {
+        let pinned = CaffeinateManager.pinnedDurations
+        #expect(pinned.count == 3)
+        #expect(pinned.contains(.minutes(30)))
+        #expect(pinned.contains(.hours(1)))
+        #expect(pinned.contains(.indefinite))
+    }
+
+    @Test("常驻档位是预设档位的子集")
+    func pinnedIsSubsetOfCommon() {
+        for option in CaffeinateManager.pinnedDurations {
+            #expect(CaffeinateManager.commonDurations.contains(option))
+        }
+    }
+
+    @Test("预设档位拆分为常驻与下拉两部分且不重叠")
+    func commonSplitsWithoutOverlap() {
+        let pinned = Set(CaffeinateManager.pinnedDurations)
+        let overflow = Set(CaffeinateManager.commonDurations).subtracting(pinned)
+        #expect(pinned.isDisjoint(with: overflow))
+        #expect(pinned.union(overflow).count == CaffeinateManager.commonDurations.count)
+    }
+}
+
 @Suite("QuickActionType")
 struct QuickActionTypeTests {
     @Test("三种快捷操作均可区分")

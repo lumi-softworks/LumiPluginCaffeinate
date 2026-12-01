@@ -23,16 +23,19 @@ struct CaffeinatePopupView: View {
             .padding(.bottom, 4)
 
             // Section 1: Duration Options
-            VStack(alignment: .leading, spacing: 4) {
+            // 标题与档位控件同一行：常用档位以 chip 常驻右侧，
+            // 其余档位收进行尾的 overflow 下拉，节省浮层纵向空间。
+            HStack(spacing: 4) {
                 Text("Duration", tableName: "Caffeinate", bundle: .module)
                     .font(.system(size: 9))
                     .foregroundColor(.secondary)
-                    .padding(.horizontal, 12)
-                    .padding(.top, 4)
+
+                Spacer()
 
                 CaffeinateDurationPicker(configuration: configuration)
-                    .padding(.horizontal, 8)
             }
+            .padding(.horizontal, 12)
+            .padding(.top, 4)
 
             Divider()
                 .padding(.horizontal, 12)

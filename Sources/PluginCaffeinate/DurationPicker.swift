@@ -1,6 +1,11 @@
 import SwiftUI
 
-/// Anti-sleep duration picker component
+/// Anti-sleep duration picker component.
+///
+/// 浮层空间有限：最高频的几个档位以 chip 形式常驻标题右侧，
+/// 其余预设档位与全部自定义档位收进最右侧的 overflow 下拉。
+/// 下拉按钮在「当前选中项被收进下拉」时回显当前档位，
+/// 否则显示通用的「More」，避免选中态在收起后丢失。
 struct CaffeinateDurationPicker: View {
     @State private var manager = CaffeinateManager.shared
 
@@ -10,40 +15,100 @@ struct CaffeinateDurationPicker: View {
         manager.availableDurations
     }
 
+    /// 常驻 chip 档位（保持 `availableDurations` 内的既有顺序）。
+    private var pinnedDurations: [CaffeinateManager.DurationOption] {
+        availableDurations.filter { Self.pinnedSet.contains($0) }
+    }
+
+    /// 收进 overflow 下拉的档位。
+    private var overflowDurations: [CaffeinateManager.DurationOption] {
+        availableDurations.filter { !Self.pinnedSet.contains($0) }
+    }
+
+    private static let pinnedSet: Set<CaffeinateManager.DurationOption> = {
+        Set(CaffeinateManager.pinnedDurations)
+    }()
+
+    /// 当前选中项是否被收进了下拉。
+    private var selectedIsInOverflow: Bool {
+        overflowDurations.contains { $0.timeInterval == manager.selectedDuration }
+    }
+
+    /// 下拉按钮标题：回显当前档位，否则使用通用的「More」。
+    private var overflowLabel: String {
+        guard let selected = overflowDurations.first(where: { $0.timeInterval == manager.selectedDuration }) else {
+            return String(localized: "More", table: "Caffeinate", bundle: .module, comment: "Label for the overflow menu holding additional duration options")
+        }
+        return selected.displayName
+    }
+
     /// 持续时间选择器的视图主体
     var body: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 4) {
-                ForEach(availableDurations, id: \.self) { option in
-                    PopupDurationButton(
-                        title: option.displayName,
-                        isSelected: manager.selectedDuration == option.timeInterval,
-                        identifier: "\(configuration.accessibilityIdentifierPrefix).duration.\(Int(option.timeInterval))",
-                        action: {
-                            // Update selected duration
-                            manager.selectedDuration = option.timeInterval
-
-                            // If anti-sleep is running, restart timer with new duration
-                            if manager.isActive, let action = manager.activeAction {
-                                // Deactivate first to reset timer
-                                manager.deactivate()
-
-                                // Reactivate with new duration
-                                switch action {
-                                case .systemAndDisplay:
-                                    manager.activate(mode: .systemAndDisplay, duration: manager.selectedDuration)
-                                case .systemOnly:
-                                    manager.activate(mode: .systemOnly, duration: manager.selectedDuration)
-                                case .turnOffDisplay:
-                                    manager.activateAndTurnOffDisplay(duration: manager.selectedDuration)
-                                }
-                            }
-                        }
-                    )
-                }
+        HStack(spacing: 4) {
+            ForEach(pinnedDurations) { option in
+                PopupDurationButton(
+                    title: option.displayName,
+                    isSelected: manager.selectedDuration == option.timeInterval,
+                    identifier: "\(configuration.accessibilityIdentifierPrefix).duration.\(Int(option.timeInterval))",
+                    action: { select(option) }
+                )
             }
-            .padding(.vertical, 4)
-            .padding(.horizontal, 4)
+
+            if !overflowDurations.isEmpty {
+                overflowMenu
+            }
+        }
+    }
+
+    /// 最右侧的 overflow 下拉，收纳其余预设与自定义档位。
+    private var overflowMenu: some View {
+        Menu {
+            ForEach(overflowDurations) { option in
+                Button {
+                    select(option)
+                } label: {
+                    HStack {
+                        Text(option.displayName)
+                        Spacer()
+                        if manager.selectedDuration == option.timeInterval {
+                            Image(systemName: "checkmark")
+                                .font(.system(size: 10, weight: .semibold))
+                        }
+                    }
+                }
+                .accessibilityIdentifier("\(configuration.accessibilityIdentifierPrefix).duration.\(Int(option.timeInterval))")
+            }
+        } label: {
+            HStack(spacing: 4) {
+                Text(overflowLabel)
+                Image(systemName: "chevron.down")
+                    .font(.system(size: 8, weight: .semibold))
+            }
+        }
+        .menuStyle(.borderlessButton)
+        .fixedSize()
+        .accessibilityIdentifier("\(configuration.accessibilityIdentifierPrefix).duration.more")
+        .accessibilityValue(selectedIsInOverflow ? "selected" : "not selected")
+    }
+
+    /// 选中档位；若防休眠正在运行，按当前动作重启计时。
+    private func select(_ option: CaffeinateManager.DurationOption) {
+        manager.selectedDuration = option.timeInterval
+
+        // If anti-sleep is running, restart timer with new duration
+        guard manager.isActive, let action = manager.activeAction else { return }
+
+        // Deactivate first to reset timer
+        manager.deactivate()
+
+        // Reactivate with new duration
+        switch action {
+        case .systemAndDisplay:
+            manager.activate(mode: .systemAndDisplay, duration: manager.selectedDuration)
+        case .systemOnly:
+            manager.activate(mode: .systemOnly, duration: manager.selectedDuration)
+        case .turnOffDisplay:
+            manager.activateAndTurnOffDisplay(duration: manager.selectedDuration)
         }
     }
 }
@@ -70,6 +135,7 @@ private struct PopupDurationButton: View {
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier(identifier)
+        .accessibilityValue(isSelected ? "selected" : "not selected")
     }
 }
 

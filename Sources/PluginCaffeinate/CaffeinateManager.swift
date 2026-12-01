@@ -558,4 +558,15 @@ extension CaffeinateManager {
         .hours(2),
         .hours(5),
     ]
+
+    /// 常驻显示为快捷 chip 的常用档位。
+    ///
+    /// 浮层空间有限，其余档位（含预设长档位与全部自定义档位）收进
+    /// 最右侧的 overflow 下拉。选中档位不在此列表时，下拉按钮回显
+    /// 当前档位，避免选中态丢失。
+    static let pinnedDurations: [DurationOption] = [
+        .minutes(30),
+        .hours(1),
+        .indefinite,
+    ]
 }
