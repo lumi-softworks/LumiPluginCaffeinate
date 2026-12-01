@@ -84,6 +84,12 @@ struct CaffeinateDurationPicker: View {
                 Image(systemName: "chevron.down")
                     .font(.system(size: 8, weight: .semibold))
             }
+            .font(.system(size: 10))
+            .foregroundColor(selectedIsInOverflow ? .white : .secondary)
+            .padding(.horizontal, 8)
+            .padding(.vertical, 4)
+            .background(selectedIsInOverflow ? Color.accentColor : Color.secondary.opacity(0.1))
+            .cornerRadius(3)
         }
         .menuStyle(.borderlessButton)
         .fixedSize()

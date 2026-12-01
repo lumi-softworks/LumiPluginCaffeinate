@@ -109,9 +109,9 @@ struct CaffeinateManualView: View {
                     .padding(.vertical, 3)
                     .background(
                         RoundedRectangle(cornerRadius: 4)
-                            .fill(theme.textSecondary.opacity(0.12))
+                            .fill(theme.primary.opacity(0.12))
                     )
-                    .foregroundStyle(theme.textSecondary)
+                    .foregroundStyle(theme.primary)
                 }
 
                 Divider()
