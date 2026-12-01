@@ -3483,126 +3483,127 @@
         }
       }
     },
-    "Duration: a horizontal strip of duration buttons. The selected button is highlighted; the strip scrolls sideways when there are many durations." : {
+    "Duration: frequent durations appear as chips on the right; the remaining presets and custom durations are in the trailing menu." : {
+      "comment" : "Manual description of the duration picker: common chips plus a trailing overflow menu",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "时长：一排横向排列的时长按钮。选中的按钮会高亮；时长较多时可横向滚动查看。"
+            "value" : "时长：常用档位以 chip 显示在右侧；其余预设与自定义档位收进行尾菜单。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "時長：一排橫向排列的時長按鈕。選中的按鈕會高亮；時長較多時可橫向捲動檢視。"
+            "value" : "時長：常用檔位以 chip 顯示在右側；其餘預設與自訂檔位收進行尾選單。"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Duration: a horizontal strip of duration buttons. The selected button is highlighted; the strip scrolls sideways when there are many durations."
+            "value" : "Duration: frequent durations appear as chips on the right; the remaining presets and custom durations are in the trailing menu."
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "時長：一排橫向排列的時長按鈕。選中的按鈕會高亮；時長較多時可橫向捲動檢視。"
+            "value" : "時長：常用檔位以 chip 顯示在右側；其餘預設與自訂檔位收進行尾選單。"
           }
         },
         "zh-TW" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "時長：一排橫向排列的時長按鈕。選中的按鈕會高亮；時長較多時可橫向捲動檢視。"
+            "value" : "時長：常用檔位以 chip 顯示在右側；其餘預設與自訂檔位收進行尾選單。"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "継続時間: 継続時間ボタンの水平ストリップ。選択したボタンが強調表示されます。継続時間が長い場合、ストリップは横にスクロールします。"
+            "value" : "継続時間: よく使う値は右側のチップとして表示され、その他のプリセットとカスタム値は末尾のメニューに格納されます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "기간: 기간 버튼의 가로 스트립입니다. 선택한 버튼이 강조 표시됩니다. 지속 시간이 많으면 스트립이 옆으로 스크롤됩니다."
+            "value" : "기간: 자주 쓰는 값은 오른쪽 칩으로 표시되고, 나머지 프리셋과 사용자 지정 값은 메뉴에 보관됩니다."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Durée : une bande horizontale de boutons de durée. Le bouton sélectionné est mis en surbrillance ; la bande défile latéralement lorsqu'il y a plusieurs durées."
+            "value" : "Durée : les durées fréquentes apparaissent comme des chips à droite ; les autres préréglages et durées personnalisées sont dans le menu."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dauer: ein horizontaler Streifen mit Schaltflächen für die Dauer. Die ausgewählte Schaltfläche wird hervorgehoben. Bei vielen Dauern rollt der Streifen seitwärts."
+            "value" : "Dauer: Häufige Dauern erscheinen als Chips rechts; weitere Vorgaben und benutzerdefinierte Dauern befinden sich im Menü."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Duración: una franja horizontal de botones de duración. El botón seleccionado está resaltado; la tira se desplaza hacia los lados cuando hay muchas duraciones."
+            "value" : "Duración: las frecuentes se muestran como chips a la derecha; el resto y las personalizadas están en el menú."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Durata: una striscia orizzontale di pulsanti di durata. Il pulsante selezionato viene evidenziato; la striscia scorre lateralmente quando sono presenti molte durate."
+            "value" : "Durata: le frequenti sono chip a destra; le altre e quelle personalizzate sono nel menu."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Duração: uma faixa horizontal de botões de duração. O botão selecionado fica destacado; a faixa rola lateralmente quando há muitas durações."
+            "value" : "Duração: as frequentes aparecem como chips à direita; as demais e as personalizadas ficam no menu."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Продолжительность: горизонтальная полоса кнопок длительности. Выбранная кнопка подсвечивается; полоса прокручивается вбок, когда имеется много длительностей."
+            "value" : "Длительность: частые варианты — справа в виде чипов; остальные и пользовательские — в меню."
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "المدة: شريط أفقي لأزرار المدة. يتم تمييز الزر المحدد؛ يتم تمرير الشريط بشكل جانبي عندما تكون هناك فترات عديدة."
+            "value" : "المدة: تظهر المدد المتكررة كشرائح على اليمين؛ أما الباقي والمخصصة ففي القائمة."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Süre: Süre düğmelerinden oluşan yatay bir şerit. Seçilen düğme vurgulanır; çok sayıda süre olduğunda şerit yana doğru kayar."
+            "value" : "Süre: sık kullanılanlar sağda düğme olarak; diğer varsayılanlar ve özel süreler menüdedir."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Duur: een horizontale strook met duurknoppen. De geselecteerde knop wordt gemarkeerd; de strip schuift zijwaarts als er veel duur is."
+            "value" : "Duur: veelgebruikte verschijnen als chips rechts; de overige en aangepaste staan in het menu."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Czas trwania: poziomy pasek przycisków czasu trwania. Wybrany przycisk zostanie podświetlony; pasek przewija się na boki, jeśli istnieje wiele czasów trwania."
+            "value" : "Czas trwania: częste wybory jako chipy po prawej; pozostałe i własne są w menu."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Thời lượng: một dải nằm ngang các nút thời lượng. Nút đã chọn được tô sáng; dải cuộn sang một bên khi có nhiều thời lượng."
+            "value" : "Thời lượng: mức hay dùng dạng chip bên phải; mức còn lại và tùy chỉnh nằm trong menu."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ระยะเวลา: แถบแนวนอนของปุ่มระยะเวลา ปุ่มที่เลือกจะถูกเน้นไว้ แถบจะเลื่อนไปด้านข้างเมื่อมีระยะเวลาหลายช่วง"
+            "value" : "ระยะเวลา: ค่าที่ใช้บ่อยแสดงเป็นชิปทางขวา; ค่าอื่นๆ และที่กำหนดเองอยู่ในเมนู"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Durasi: garis horizontal tombol durasi. Tombol yang dipilih disorot; strip bergulir ke samping ketika ada banyak durasi."
+            "value" : "Durasi: durasi yang sering tampil sebagai chip di kanan; preset lain dan durasi khusus ada di menu."
           }
         }
       }

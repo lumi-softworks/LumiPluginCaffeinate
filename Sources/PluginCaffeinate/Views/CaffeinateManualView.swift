@@ -25,7 +25,7 @@ struct CaffeinateManualView: View {
 
             ManualSectionHeader(number: 2, title: L("Interface"))
             ManualBulletList(items: [
-                .init(L("Duration: a horizontal strip of duration buttons. The selected button is highlighted; the strip scrolls sideways when there are many durations.")),
+                .init(L("Duration: frequent durations appear as chips on the right; the remaining presets and custom durations are in the trailing menu.")),
                 .init(L("Actions: two anti-sleep modes with a selection checkmark, plus one separate instant-action button below them.")),
                 .init(L("Settings page: under Anti-Sleep Durations, the built-in durations, the add-custom field, and the reset button.")),
             ])
@@ -89,25 +89,39 @@ struct CaffeinateManualView: View {
 
                 Divider()
 
-                // ② 时长区
-                VStack(alignment: .leading, spacing: 6) {
+                // ② 时长区：标题与常用 chip 同行，行尾为 overflow 下拉
+                HStack(spacing: 5) {
                     Text(L("Duration"))
                         .font(.system(size: 9))
                         .foregroundStyle(theme.textSecondary)
 
-                    HStack(spacing: 5) {
-                        ForEach([L("Indefinite"), L("30 min"), L("1 hr"), L("2 hr")], id: \.self) { title in
-                            Text(title)
-                                .font(.system(size: 9))
-                                .padding(.horizontal, 7)
-                                .padding(.vertical, 3)
-                                .background(
-                                    RoundedRectangle(cornerRadius: 4)
-                                        .fill(theme.primary.opacity(0.12))
-                                )
-                                .foregroundStyle(theme.primary)
-                        }
+                    Spacer()
+
+                    ForEach([L("30 min"), L("1 hr"), L("Indefinite")], id: \.self) { title in
+                        Text(title)
+                            .font(.system(size: 9))
+                            .padding(.horizontal, 7)
+                            .padding(.vertical, 3)
+                            .background(
+                                RoundedRectangle(cornerRadius: 4)
+                                    .fill(theme.primary.opacity(0.12))
+                            )
+                            .foregroundStyle(theme.primary)
                     }
+
+                    HStack(spacing: 3) {
+                        Text(L("More"))
+                        Image(systemName: "chevron.down")
+                            .font(.system(size: 7, weight: .semibold))
+                    }
+                    .font(.system(size: 9))
+                    .padding(.horizontal, 7)
+                    .padding(.vertical, 3)
+                    .background(
+                        RoundedRectangle(cornerRadius: 4)
+                            .fill(theme.textSecondary.opacity(0.12))
+                    )
+                    .foregroundStyle(theme.textSecondary)
                 }
 
                 Divider()
